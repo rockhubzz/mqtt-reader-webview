@@ -1,0 +1,2 @@
+# No project-specific R8 keep rules are needed.
+# The app has no JavaScript interface and uses no reflection-based models.

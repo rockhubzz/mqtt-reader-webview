@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Station 1</string>
+    <string name="loading_dashboard">Loading dashboard</string>
+    <string name="error_title">Dashboard unavailable</string>
+    <string name="error_message">Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+    <string name="no_browser_found">No browser is available to open this link.</string>
+</resources>

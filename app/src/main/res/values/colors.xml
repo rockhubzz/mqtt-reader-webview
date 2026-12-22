@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFF8FAFC</color>
+    <color name="swipe_background">#FFFFFFFF</color>
+    <color name="brand_primary">#FF0E7490</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#FFCFFAFE</color>
+    <color name="brand_on_primary_container">#FF083344</color>
+</resources>

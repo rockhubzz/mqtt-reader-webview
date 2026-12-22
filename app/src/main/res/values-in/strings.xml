@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Station 1</string>
+    <string name="loading_dashboard">Memuat dasbor</string>
+    <string name="error_title">Dasbor tidak tersedia</string>
+    <string name="error_message">Periksa koneksi internet Anda, lalu coba lagi.</string>
+    <string name="retry">Coba lagi</string>
+    <string name="no_browser_found">Tidak ada browser yang dapat membuka tautan ini.</string>
+</resources>
