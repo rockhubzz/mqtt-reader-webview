@@ -372,6 +372,7 @@ class MainActivity : AppCompatActivity() {
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
                     val historyIndex = webView.copyBackForwardList().currentIndex
+                    Log.d(TAG, "back: canGoBack=${webView.canGoBack()} index=$historyIndex url=${webView.url}")
                     if (webView.canGoBack() || historyIndex > 0) {
                         if (webView.canGoBack()) {
                             webView.goBack()
@@ -380,10 +381,28 @@ class MainActivity : AppCompatActivity() {
                             // that Chromium treats as skippable. JS history still works.
                             webView.evaluateJavascript(HISTORY_BACK_JS, null)
                         }
-                    } else {
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
+                        return
                     }
+
+                    val currentUrl = webView.url
+                    if (pageFailed || errorContainer.visibility == View.VISIBLE ||
+                        currentUrl == null || !isInAppUrl(currentUrl)
+                    ) {
+                        exitApp()
+                        return
+                    }
+
+                    // Overlays such as the live feed do not add a history entry.
+                    // Close an open overlay first, so Back returns to the dashboard.
+                    webView.evaluateJavascript(CLOSE_OVERLAY_JS) { result ->
+                        Log.d(TAG, "back: overlay result=$result")
+                        if (result != "1") exitApp()
+                    }
+                }
+
+                private fun exitApp() {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
                 }
             },
         )
@@ -451,6 +470,13 @@ class MainActivity : AppCompatActivity() {
         private const val SITE_HOST = "station-1.rakitech.my.id"
         private const val RELOAD_AFTER_BACKGROUND_MS = 60_000L
         private const val HISTORY_BACK_JS = "history.go(-1)"
+        private const val CLOSE_OVERLAY_JS =
+            "(function(){try{" +
+                "var d=document.querySelector('[role=\"dialog\"][data-state=\"open\"],[role=\"alertdialog\"][data-state=\"open\"]');" +
+                "if(!d)return 0;" +
+                "document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true,cancelable:true}));" +
+                "return 1;" +
+                "}catch(e){return 0}})()"
 
         private const val KEY_PAGE_FAILED = "page_failed"
         private const val KEY_LOADING = "loading"
